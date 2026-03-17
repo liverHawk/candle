@@ -168,7 +168,7 @@ impl LayerWeights {
         };
         let mask = Tensor::from_slice(&mask, (seq_len, seq_len), device)?;
         let mask = if index_pos > 0 {
-            let mask0 = Tensor::zeros((seq_len, index_pos), DType::F32, device)?;
+            let mask0 = Tensor::zeros((seq_len, index_pos), DType::U32, device)?;
             Tensor::cat(&[&mask0, &mask], D::Minus1)?
         } else {
             mask
